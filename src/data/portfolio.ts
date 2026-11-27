@@ -41,7 +41,7 @@ export const experience: ExperienceItem[] = [
   {
     id: 'cofat',
     company: 'COFAT',
-    role: 'Senior Technician — Electronics',
+    role: 'Electronics Technician',
     period: '02/2023 – 06/2023',
     start: '2023',
     location: 'Tunis, Tunisia',
