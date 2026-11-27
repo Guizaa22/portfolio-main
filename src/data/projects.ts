@@ -50,6 +50,7 @@ export const projectsData: PortfolioItem[] = [
     cover: 'docvault',
     category: 'security',
     title: 'DocVault — DevSecOps Secure Pipeline',
+    team: 'Team project, built on my authentication & cryptography API',
     subtitle: 'DevSecOps • CI/CD · Kubernetes',
     period: '2026',
     impact: 'Vulnerable → Hardened',

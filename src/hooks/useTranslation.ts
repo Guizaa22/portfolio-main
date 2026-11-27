@@ -19,7 +19,7 @@ type TranslationKey =
 const translations = {
   en: {
     'hero.title': 'Mohamed Guizani',
-    'hero.subtitle': '4th Year Cybersecurity Engineering Student',
+    'hero.subtitle': '5th Year Cybersecurity Engineering Student',
     'hero.description': "Curious, persistent and calm under pressure. I like finding how systems break, then making them stronger. eJPT and eCPPT certified, ready to work and open to opportunities in security.",
     'skills.title': 'Technical Skills',
     'experience.title': 'Experience',
