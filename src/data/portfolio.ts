@@ -6,7 +6,7 @@ export const profile = {
   cv: '/Mohamed_Guizani_CV.pdf',
   location: 'Tunis, Tunisia',
   /** Public address of the site, used for canonical links, the sitemap and share cards. */
-  site: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://portfolio-main-guiza1.vercel.app').replace(/\/$/, ''),
+  site: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://portfolio-guiza1.vercel.app').replace(/\/$/, ''),
 };
 
 export type ExperienceItem = {
