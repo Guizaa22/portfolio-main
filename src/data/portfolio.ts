@@ -5,6 +5,8 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/guizani-mohamed-b66802250/',
   cv: '/Mohamed_Guizani_CV.pdf',
   location: 'Tunis, Tunisia',
+  /** Public address of the site, used for canonical links, the sitemap and share cards. */
+  site: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://portfolio-main-guiza1.vercel.app').replace(/\/$/, ''),
 };
 
 export type ExperienceItem = {
@@ -163,4 +165,52 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 /** Ids from projects.ts shown in the home-page carousel, in order. */
-export const carouselProjectIds = [1, 14, 2, 3, 4, 13];
+export const carouselProjectIds = [18, 1, 2, 14, 3, 4, 13];
+
+export type Certification = {
+  id: string;
+  short: string;
+  name: string;
+  issuer: string;
+  level: string;
+  /** ISO dates, straight from the signed credential. */
+  issued: string;
+  validUntil: string;
+  credentialId?: string;
+  verifyUrl: string;
+  summary: string;
+};
+
+/** Newest first. Each one links to the issuer's public verification page. */
+export const certifications: Certification[] = [
+  {
+    id: 'ecppt',
+    short: 'eCPPT',
+    name: 'Certified Professional Penetration Tester',
+    issuer: 'INE Security',
+    level: 'Intermediate',
+    issued: '2026-11-21',
+    validUntil: '2029-11-21',
+    verifyUrl: 'https://www.credential.net/c6602c17-9de3-4c10-9d32-59bbec458b07',
+    summary:
+      'A full penetration test of a simulated corporate network, finished with a written security report that is graded by hand.',
+  },
+  {
+    id: 'ejpt',
+    short: 'eJPT',
+    name: 'Junior Penetration Tester',
+    issuer: 'INE Security',
+    level: 'Entry',
+    issued: '2026-11-08',
+    validUntil: '2029-11-08',
+    credentialId: '199776715',
+    verifyUrl: 'https://www.credential.net/9d6215d8-55cf-4ed6-9310-cbe2f8f56ea3',
+    summary:
+      'A hands-on exam covering assessment methodology, host and network auditing, and host, network and web application penetration testing.',
+  },
+];
+
+export type CtfEntry = { event: string; date: string; result: string; team?: string; link?: string };
+
+/** CTF participations, newest first. The home page shows the block once this has entries. */
+export const ctfs: CtfEntry[] = [];

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { projectsData, type Category, type PortfolioItem } from '@/data/projects';
+import Image from 'next/image';
+import { coverFor, projectsData, type Category, type PortfolioItem } from '@/data/projects';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Reveal } from '@/components/Reveal';
@@ -188,6 +189,18 @@ export default function ProjectsPage() {
                     </Badge>
                   </div>
                 )}
+
+                <div className="gallery-cover relative aspect-[16/7] overflow-hidden">
+                  <Image
+                    src={coverFor(project)}
+                    alt=""
+                    width={800}
+                    height={500}
+                    unoptimized
+                    loading={i < 2 ? 'eager' : 'lazy'}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
 
                 <div className="p-6 md:p-8">
                   {/* Header */}

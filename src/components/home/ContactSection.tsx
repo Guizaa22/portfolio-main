@@ -23,10 +23,10 @@ export function ContactSection() {
     <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
       <div className="lg:col-span-8">
         <h2 className="display-wide text-4xl sm:text-6xl lg:text-7xl">
-          Looking for a summer cybersecurity intern?
+          Have a security role to fill?
         </h2>
         <p className="mt-6 max-w-[48ch] font-serif text-xl leading-relaxed text-muted-foreground">
-          My most hands-on work is API penetration testing, SOC pipelines and secure development.
+          I am ready to work and open to opportunities in penetration testing, SOC and DevSecOps.
           Send me a message and tell me what you need.
         </p>
       </div>

@@ -720,129 +720,18 @@ html[data-seen="1"] .site-loader {
   line-height: 0.95;
 }
 
-/* soft fade where the photo was cropped (sides, and the bottom while the figure falls in) */
-.portrait-img {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 16%, #000 88%, transparent),
-    linear-gradient(to bottom, #000 82%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent, #000 16%, #000 88%, transparent),
-    linear-gradient(to bottom, #000 82%, transparent);
-  mask-composite: intersect;
-}
-
-/* cursor spotlight + ring (mouse only; JS sets --mx / --my and data-active) */
-.portrait-fx {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  background: radial-gradient(circle 190px at var(--mx, 50%) var(--my, 30%), rgb(var(--primary) / 0.22), transparent 70%);
-}
-.portrait-ring {
-  position: absolute;
-  left: var(--mx, 50%);
-  top: var(--my, 30%);
-  width: 46px;
-  height: 46px;
-  margin: -23px 0 0 -23px;
-  border-radius: 9999px;
-  border: 1.5px solid rgb(var(--primary));
-  box-shadow: 0 0 18px rgb(var(--primary) / 0.5);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.portrait-wrap[data-active="1"] .portrait-fx,
-.portrait-wrap[data-active="1"] .portrait-ring {
-  opacity: 1;
-}
-
-/* ---- First-visit intro: the figure falls from above and lands ----
-   Timeline (1.7s, starts once the counter curtain has lifted): the fall runs
-   to 58%, the landing effects fire at 58%, the text rises just before.
-   html[data-seen="1"] (set by the head script on repeat visits, or by the
-   hero when the intro ends) and reduced-motion switch all of it off. */
-@keyframes hero-drop {
-  0% {
-    transform: translateY(-135vh) scale(0.94);
-    filter: blur(7px) brightness(1.5);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.85, 0.45);
-  }
-  58% {
-    transform: translateY(0) scale(1);
-    filter: blur(0) brightness(1.2);
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
-  }
-  70% {
-    transform: translateY(-1.6vh);
-    filter: none;
-    animation-timing-function: ease-in;
-  }
-  82% {
-    transform: translateY(0.5vh);
-  }
-  100% {
-    transform: translateY(0);
-    filter: none;
-  }
-}
-
-@keyframes hero-flash {
-  0%, 57% { opacity: 0; }
-  58% { opacity: 0.5; }
-  100% { opacity: 0; }
-}
-
-@keyframes hero-shock {
-  0%, 57% { opacity: 0; transform: translateX(-50%) scale(0.2); }
-  58% { opacity: 0.9; transform: translateX(-50%) scale(0.2); }
-  100% { opacity: 0; transform: translateX(-50%) scale(3.2); }
-}
-
-@keyframes hero-trail {
-  0%, 48% { opacity: 0.9; }
-  60%, 100% { opacity: 0; }
-}
-
 @keyframes hero-rise {
   from { opacity: 0; transform: translateY(26px); }
   to { opacity: 1; transform: none; }
 }
 
-.hero-drop {
-  animation: hero-drop 1.7s both;
-  animation-delay: 1.7s;
-}
-
-.hero-flash {
-  opacity: 0;
-  background: radial-gradient(45% 45% at 68% 72%, rgb(var(--primary) / 0.6), transparent 70%);
-  animation: hero-flash 1.7s both;
-  animation-delay: 1.7s;
-}
-
-.hero-shock {
-  opacity: 0;
-  animation: hero-shock 1.7s both;
-  animation-delay: 1.7s;
-}
-
-.hero-trail {
-  opacity: 0;
-  animation: hero-trail 1.7s both;
-  animation-delay: 1.7s;
-}
-
 .hero-rise {
   animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: 2.45s;
+  animation-delay: 1.75s; /* just after the loader curtain lifts */
 }
-.hero-rise-2 { animation-delay: 2.6s; }
-.hero-rise-3 { animation-delay: 2.75s; }
-.hero-rise-4 { animation-delay: 2.9s; }
+.hero-rise-2 { animation-delay: 1.85s; }
+.hero-rise-3 { animation-delay: 1.95s; }
+.hero-rise-4 { animation-delay: 2.05s; }
 
 html[data-seen="1"] .hero-anim {
   animation: none !important;
@@ -860,4 +749,204 @@ html[data-seen="1"] .hero-anim {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* ============================================================
+   Armor backdrop (home page). ArmorBackdrop sets --armor-shift (px the
+   figure has moved up) and --armor-dim (0 in the hero, 1 once dimmed).
+   The cut-out edges are baked into portrait-soft.webp (scripts/soften-portrait.cjs).
+   ============================================================ */
+.armor-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  --armor-dim: 0;
+  --armor-shift: 0px;
+}
+.armor-glow {
+  position: absolute;
+  right: -18%;
+  top: 4%;
+  width: 80vh;
+  height: 80vh;
+  border-radius: 9999px;
+  background: rgb(var(--primary) / 0.15);
+  filter: blur(130px);
+  opacity: calc(1 - var(--armor-dim) * 0.5);
+}
+.armor-figure {
+  position: absolute;
+  /* phone: centred, face just below the hero text */
+  left: 50%;
+  top: 54svh;
+  width: 92vw;
+  max-width: 34rem;
+  aspect-ratio: 864 / 1920;
+  margin-left: max(-46vw, -17rem);
+  opacity: calc(0.85 - var(--armor-dim) * 0.65);
+  transform: translate3d(0, var(--armor-shift), 0);
+  will-change: transform, opacity;
+}
+@media (min-width: 1024px) {
+  .armor-glow {
+    right: 2%;
+  }
+  .armor-figure {
+    left: auto;
+    right: 1vw;
+    top: 4rem;
+    width: 68svh;
+    max-width: none;
+    margin-left: 0;
+    opacity: calc(1 - var(--armor-dim) * 0.74);
+  }
+}
+.armor-img {
+  /* only the very bottom of the photo melts into the page */
+  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, #000 88%, transparent);
+  filter: drop-shadow(0 0 34px rgb(var(--primary) / 0.22));
+}
+
+/* ============================================================
+   Project gallery (home page strip) and lifting cards
+   ============================================================ */
+.gallery-track {
+  cursor: grab;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 1.25rem;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@media (min-width: 640px) {
+  .gallery-track {
+    scroll-padding-left: 2rem;
+  }
+}
+.gallery-track[data-dragging="1"] {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.gallery-track[data-dragging="1"] a {
+  pointer-events: none;
+}
+
+.gallery-card,
+.lift-card {
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s ease,
+    box-shadow 0.45s ease;
+}
+.gallery-card {
+  scroll-snap-align: start;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--card) / 0.78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.gallery-cover img {
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.gallery-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 55%, rgb(var(--card)) 100%);
+}
+@media (hover: hover) {
+  .gallery-card:hover,
+  .lift-card:hover {
+    transform: translateY(-6px);
+    border-color: rgb(var(--primary) / 0.7);
+    box-shadow:
+      0 24px 50px -24px rgb(0 0 0 / 0.55),
+      0 0 0 1px rgb(var(--primary) / 0.18),
+      0 18px 60px -30px rgb(var(--primary) / 0.55);
+  }
+  .gallery-card:hover .gallery-cover img {
+    transform: scale(1.06);
+  }
+  .gallery-track[data-dragging="1"] .gallery-card:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card,
+  .lift-card,
+  .gallery-cover img {
+    transition: none;
+  }
+  .gallery-card:hover,
+  .lift-card:hover {
+    transform: none;
+  }
+  .gallery-card:hover .gallery-cover img {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   Cursor (site-wide ring + light; CursorGlow sets the variables)
+   ============================================================ */
+.cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.cursor-layer[data-active="1"] {
+  opacity: 1;
+}
+.cursor-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(var(--primary) / 0.13), rgb(var(--primary) / 0.04) 45%, transparent 68%);
+  transform: translate3d(var(--cx, -999px), var(--cy, -999px), 0);
+  will-change: transform;
+}
+.cursor-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  transform: translate3d(var(--rx, -999px), var(--ry, -999px), 0);
+  will-change: transform;
+}
+.cursor-ring > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  border: 1.5px solid rgb(var(--primary) / 0.9);
+  box-shadow: 0 0 18px rgb(var(--primary) / 0.45);
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.25s ease, border-color 0.25s ease;
+}
+.cursor-layer[data-hover="1"] .cursor-ring > span {
+  transform: scale(1.55);
+  background-color: rgb(var(--primary) / 0.1);
+  border-color: rgb(var(--primary));
+}
+.cursor-layer[data-press="1"] .cursor-ring > span {
+  transform: scale(0.8);
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-layer {
+    display: none;
+  }
 }
