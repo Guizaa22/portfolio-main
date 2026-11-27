@@ -33,9 +33,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = "Mohamed Guizani | Cybersecurity Engineer · eJPT · eCPPT";
+const title = "Mohamed Guizani | Cybersecurity Engineering Student · eJPT · eCPPT";
 const description =
-  "Portfolio of Mohamed Guizani, a cybersecurity engineer in Tunis, Tunisia. eJPT and eCPPT certified: penetration testing, SOC and SIEM/SOAR pipelines, DevSecOps and secure development. Open to opportunities in security.";
+  "Portfolio of Mohamed Guizani, a cybersecurity engineering student at TEK-UP University in Tunis, Tunisia. eJPT and eCPPT certified: penetration testing, SOC and SIEM/SOAR pipelines, DevSecOps and secure development. Open to opportunities in security.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
@@ -47,6 +47,7 @@ export const metadata: Metadata = {
   keywords: [
     "Mohamed Guizani",
     "Guizani Mohamed",
+    "cybersecurity engineering student",
     "cybersecurity engineer",
     "penetration tester",
     "eJPT",
@@ -96,7 +97,7 @@ const jsonLd = {
       alternateName: "Guizani Mohamed",
       url: profile.site,
       image: `${profile.site}/opengraph-image.png`,
-      jobTitle: "Cybersecurity Engineer",
+      jobTitle: "Cybersecurity Engineering Student",
       description,
       email: `mailto:${profile.email}`,
       address: { "@type": "PostalAddress", addressLocality: "Tunis", addressCountry: "TN" },
