@@ -1,11 +1,13 @@
 "use client";
 
 import { PortraitHero } from "@/components/home/PortraitHero";
+import { ArmorBackdrop } from "@/components/home/ArmorBackdrop";
 import { ProjectCarousel } from "@/components/home/ProjectCarousel";
 import { ExperienceTimeline } from "@/components/home/ExperienceTimeline";
 import { SkillsSection } from "@/components/home/SkillsSection";
 import { TerminalProfile } from "@/components/home/TerminalProfile";
 import { ContactSection } from "@/components/home/ContactSection";
+import { Certifications } from "@/components/home/Certifications";
 import { Reveal } from "@/components/Reveal";
 import { education, languages } from "@/data/portfolio";
 
@@ -25,6 +27,7 @@ function SectionHeading({ title, intro }: { title: string; intro?: string }) {
 export default function Home() {
   return (
     <>
+      <ArmorBackdrop />
       <PortraitHero />
 
       <div className="mx-auto w-full max-w-[90rem] px-5 sm:px-8">
@@ -35,11 +38,23 @@ export default function Home() {
           <TerminalProfile />
         </section>
 
+        <section id="certifications" className="scroll-mt-16 pt-20 sm:pt-28">
+          <Reveal>
+            <SectionHeading
+              title="Certifications"
+              intro="Hands-on penetration testing exams from INE Security. Each card opens the official verification page."
+            />
+          </Reveal>
+          <Reveal>
+            <Certifications />
+          </Reveal>
+        </section>
+
         <section id="work" className="scroll-mt-16 py-20 sm:py-28">
           <Reveal>
             <SectionHeading
               title="Selected work"
-              intro="Offensive testing, a distributed SOC and hardened networks. Open any card for the full details."
+              intro="Offensive testing, DevSecOps pipelines, a distributed SOC and hardened networks. Drag or scroll sideways, and open any card for the full details."
             />
           </Reveal>
           <ProjectCarousel />

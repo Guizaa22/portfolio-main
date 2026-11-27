@@ -63,7 +63,7 @@ export function ExperienceTimeline() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.28, ease: "easeOut" }}
-            className="rounded-lg border border-border bg-card p-6 sm:p-9"
+            className="rounded-lg border border-border bg-card/75 p-6 backdrop-blur-md sm:p-9"
           >
             <p className="text-sm text-muted-foreground">{active.period}</p>
             <h3 className="mt-2 font-display text-3xl font-bold leading-tight sm:text-4xl">{active.role}</h3>

@@ -39,12 +39,43 @@ export type PortfolioItem = {
   liveUrl?: string;
   /** Optional presentation / report (PDF in /public) shown in the details modal. */
   detailsUrl?: string;
+  /** File name (without extension) of the cover art in /public/projects. Falls back to the category cover. */
+  cover?: string;
 };
 
 export const projectsData: PortfolioItem[] = [
   /* ===================== SECURITY ===================== */
   {
+    id: 18,
+    cover: 'docvault',
+    category: 'security',
+    title: 'DocVault — DevSecOps Secure Pipeline',
+    subtitle: 'DevSecOps • CI/CD · Kubernetes',
+    period: '2026',
+    impact: 'Vulnerable → Hardened',
+    description:
+      'A document storage and sharing app (Flask + PostgreSQL) that starts deliberately vulnerable and is then secured across its whole lifecycle: code, build, pipeline, deployment and runtime. Every flaw is documented before it is fixed, and every fix is proven with evidence.',
+    highlights: [
+      'Planted 5 flaws (SQL injection, IDOR, hardcoded secret, vulnerable dependency, debug mode), registered each against OWASP Top 10 and CWE, then fixed them with regression tests',
+      'Blocking security gate in GitHub Actions: Semgrep with custom rules, Gitleaks on the full history, Trivy for dependencies, IaC and images, every action pinned to a commit SHA',
+      'Authenticated OWASP ZAP scans with before/after reports kept as evidence',
+      'Kubernetes hardening on kind + Calico: RBAC, default-deny NetworkPolicies and Kyverno admission policies',
+      'Threat model, vulnerability register, blocking policy and incident response plan',
+    ],
+    skills: ['Flask', 'PostgreSQL', 'GitHub Actions', 'Semgrep', 'Trivy', 'Gitleaks', 'OWASP ZAP', 'Kubernetes', 'Kyverno', 'Docker'],
+    status: 'ongoing',
+    featured: true,
+    icon: Workflow,
+    link: 'https://github.com/Guizaa22/docvault',
+    metrics: [
+      { label: 'Flaws fixed', value: '5' },
+      { label: 'Gate checks', value: '6' },
+      { label: 'DAST', value: 'ZAP' },
+    ],
+  },
+  {
     id: 1,
+    cover: 'api-pentest',
     category: 'security',
     title: 'API Penetration Test & Automation Dashboard',
     subtitle: 'Offensive Security • OWASP API Top 10',
@@ -70,6 +101,7 @@ export const projectsData: PortfolioItem[] = [
   },
   {
     id: 2,
+    cover: 'soc',
     category: 'security',
     title: 'Distributed SOC with AI-Powered Triage',
     subtitle: 'Blue Team • SIEM / SOAR',
@@ -96,6 +128,7 @@ export const projectsData: PortfolioItem[] = [
   },
   {
     id: 3,
+    cover: 'mpls',
     category: 'security',
     title: 'IP/MPLS Backbone with Firewall & DMZ',
     subtitle: 'Network Security • Cisco ASAv',
@@ -120,6 +153,7 @@ export const projectsData: PortfolioItem[] = [
   },
   {
     id: 4,
+    cover: 'emotet',
     category: 'security',
     title: 'Emotet Malware — Complete Analysis',
     subtitle: 'Malware Analysis • Threat Intel',
@@ -145,6 +179,7 @@ export const projectsData: PortfolioItem[] = [
 
   {
     id: 13,
+    cover: 'safeclub',
     category: 'security',
     title: 'SafeClub — Blockchain DAO Treasury',
     subtitle: 'Web3 Security • Solidity Smart Contract',
@@ -171,6 +206,7 @@ export const projectsData: PortfolioItem[] = [
 
   {
     id: 14,
+    cover: 'terrashield',
     category: 'security',
     title: 'TerraShield MCP',
     subtitle: 'DevSecOps • MCP Server',
@@ -295,7 +331,7 @@ export const projectsData: PortfolioItem[] = [
   {
     id: 11,
     category: 'fullstack',
-    title: 'Beauty Center — Salon Management System',
+    title: 'SkinSense — Beauty Center Management System',
     subtitle: 'Full-Stack • Spring Boot API · React · Tauri',
     period: '2025 – 2026',
     impact: 'Secure 3-Tier Management Suite',
@@ -469,3 +505,6 @@ export const projectsData: PortfolioItem[] = [
     ],
   },
 ];
+
+/** Cover art for a project card: its own illustration, or the one for its category. */
+export const coverFor = (p: PortfolioItem) => `/projects/${p.cover ?? p.category}.svg`;

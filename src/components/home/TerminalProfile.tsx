@@ -11,7 +11,7 @@ type Step = { cmd: string; out: string; tone?: "status" };
 const steps: Step[] = [
   { cmd: "whoami", out: `${profile.name}. IT engineering student.` },
   { cmd: "cat /opt/profile/about.txt", out: BIO },
-  { cmd: "./status.sh", out: "Looking for a summer internship in cybersecurity", tone: "status" },
+  { cmd: "./status.sh", out: "eJPT + eCPPT certified. Ready to work, open to opportunities in security.", tone: "status" },
 ];
 
 const TYPE_MS = 38;

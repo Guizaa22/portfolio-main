@@ -20,7 +20,7 @@ const translations = {
   en: {
     'hero.title': 'Mohamed Guizani',
     'hero.subtitle': '4th Year Cybersecurity Engineering Student',
-    'hero.description': "I audit APIs, run open-source SOC pipelines and write up exactly what broke. Looking for a summer internship in cybersecurity.",
+    'hero.description': "Curious, persistent and calm under pressure. I like finding how systems break, then making them stronger. eJPT and eCPPT certified, ready to work and open to opportunities in security.",
     'skills.title': 'Technical Skills',
     'experience.title': 'Experience',
     'projects.title': 'Projects',
@@ -34,7 +34,7 @@ const translations = {
   fr: {
     'hero.title': 'Mohamed Guizani',
     'hero.subtitle': 'Étudiant en 4ème année Génie Cybersécurité',
-    'hero.description': "J'audite des API, je monte des pipelines SOC open source et je documente précisément ce qui a cédé. À la recherche d'un stage d'été en cybersécurité.",
+    'hero.description': "Curieux, persévérant et calme sous pression. J'aime comprendre comment les systèmes cèdent, puis les rendre plus solides. Certifié eJPT et eCPPT, prêt à travailler et ouvert aux opportunités en sécurité.",
     'skills.title': 'Compétences Techniques',
     'experience.title': 'Expérience',
     'projects.title': 'Projets',
@@ -48,7 +48,7 @@ const translations = {
   zh: {
     'hero.title': '穆罕默德·吉扎尼',
     'hero.subtitle': '网络安全工程四年级学生',
-    'hero.description': "我审计 API，搭建开源 SOC 流水线，并详细记录每一个被攻破的环节。正在寻找网络安全方向的暑期实习。",
+    'hero.description': "好奇、坚持，在压力下保持冷静。我喜欢弄清系统如何被攻破，再让它变得更坚固。已获 eJPT 与 eCPPT 认证，随时可以入职，欢迎安全领域的工作机会。",
     'skills.title': '技术技能',
     'experience.title': '工作经验',
     'projects.title': '项目',
@@ -62,7 +62,7 @@ const translations = {
   de: {
     'hero.title': 'Mohamed Guizani',
     'hero.subtitle': 'Student im 4. Jahr Cybersecurity Engineering',
-    'hero.description': "Ich prüfe APIs, betreibe Open-Source-SOC-Pipelines und dokumentiere genau, was gebrochen ist. Auf der Suche nach einem Sommerpraktikum in der Cybersicherheit.",
+    'hero.description': "Neugierig, hartnäckig und ruhig unter Druck. Ich finde gern heraus, wie Systeme brechen, und mache sie dann robuster. eJPT- und eCPPT-zertifiziert, einsatzbereit und offen für Möglichkeiten in der IT-Sicherheit.",
     'skills.title': 'Technische Fähigkeiten',
     'experience.title': 'Erfahrung',
     'projects.title': 'Projekte',
@@ -76,7 +76,7 @@ const translations = {
   ar: {
     'hero.title': 'محمد قيزاني',
     'hero.subtitle': 'طالب هندسة الأمن السيبراني - السنة الرابعة',
-    'hero.description': "أُدقّق واجهات API، وأبني خطوط SOC مفتوحة المصدر، وأوثّق بدقة ما تمّ اختراقه. أبحث عن تدريب صيفي في الأمن السيبراني.",
+    'hero.description': "فضولي ومثابر وهادئ تحت الضغط. أحب أن أفهم كيف تنكسر الأنظمة ثم أجعلها أقوى. حاصل على شهادتي eJPT و eCPPT، جاهز للعمل ومنفتح على الفرص في مجال الأمن السيبراني.",
     'skills.title': 'المهارات التقنية',
     'experience.title': 'الخبرة',
     'projects.title': 'المشاريع',
