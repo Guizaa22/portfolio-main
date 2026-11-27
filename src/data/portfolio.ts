@@ -70,7 +70,7 @@ export const experience: ExperienceItem[] = [
 
 export const education = [
   {
-    degree: 'Cybersecurity Engineering — 4th year',
+    degree: 'Cybersecurity Engineering — 5th year',
     school: 'TEK-UP University',
     place: 'Tunisia',
     status: 'In progress',
@@ -213,4 +213,7 @@ export const certifications: Certification[] = [
 export type CtfEntry = { event: string; date: string; result: string; team?: string; link?: string };
 
 /** CTF participations, newest first. The home page shows the block once this has entries. */
-export const ctfs: CtfEntry[] = [];
+export const ctfs: CtfEntry[] = [
+  { event: 'Securinets CTF — TEK-UP', date: 'Nov 2026', result: 'Competed', team: 'Team' },
+  { event: 'Securinets CTF — FST El Manar', date: '2025', result: 'Competed', team: 'Team' },
+];

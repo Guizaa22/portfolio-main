@@ -41,8 +41,8 @@ export default function Home() {
         <section id="certifications" className="scroll-mt-16 pt-20 sm:pt-28">
           <Reveal>
             <SectionHeading
-              title="Certifications"
-              intro="Hands-on penetration testing exams from INE Security. Each card opens the official verification page."
+              title="Certifications & CTFs"
+              intro="Hands-on penetration testing exams from INE Security, and the capture-the-flag competitions I play with my team. Each certification opens its official verification page."
             />
           </Reveal>
           <Reveal>
