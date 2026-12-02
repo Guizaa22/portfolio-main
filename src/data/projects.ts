@@ -14,6 +14,7 @@ import {
   Workflow,
   Lock,
   Container,
+  Radar,
 } from 'lucide-react';
 
 export type Category = 'fullstack' | 'security' | 'embedded';
@@ -45,6 +46,36 @@ export type PortfolioItem = {
 
 export const projectsData: PortfolioItem[] = [
   /* ===================== SECURITY ===================== */
+  {
+    id: 19,
+    cover: 'pyhunter',
+    category: 'security',
+    title: 'PyHunter — SIEM-less Threat Hunting CLI',
+    subtitle: 'Blue Team • Detection Engineering • DFIR',
+    period: '2026',
+    impact: 'Detect · Qualify · Document',
+    description:
+      'A Python command-line tool that analyses network captures and logs from a compromised lab machine, without a SIEM, to detect the attack, qualify it (severity, MITRE ATT&CK) and document it with HTML/JSON reports and an incident-response procedure.',
+    highlights: [
+      'Parses PCAP (scapy), Linux auth.log and the Windows Security log (EVTX/XML); it only reads files and never sniffs live traffic',
+      'Detects port scans, host sweeps, SSH/RDP brute force (fast, slow, distributed, password spraying), success after brute force and high-entropy DNS',
+      'YAML detection rules kept out of the code, plus Sigma rule import (Windows persistence, log clearing, Kerberoasting, sudo escalation)',
+      'Correlates alerts into incidents with a MITRE ATT&CK chain, a triage workflow and an ATT&CK Navigator layer',
+      'Measured detection: precision, recall, F1 and time to detect over 13 labelled scenarios, including legitimate admin work that looks like an attack',
+      'Local ML (DGA classifier, isolation forest) and an injection-hardened local AI assistant (Ollama) that explains incidents',
+      'Exports ECS alerts to Wazuh/syslog, Elasticsearch, Splunk HEC or a signed webhook; FastAPI dashboard, Docker, VirusTotal enrichment with an offline cache',
+    ],
+    skills: ['Python', 'Scapy', 'Sigma', 'MITRE ATT&CK', 'FastAPI', 'Ollama', 'Wazuh', 'Elasticsearch', 'Docker', 'pytest'],
+    status: 'completed',
+    featured: true,
+    icon: Radar,
+    link: 'https://github.com/Guizaa22/pyhunter',
+    metrics: [
+      { label: 'Scenarios', value: '13' },
+      { label: 'Sources', value: 'PCAP+Logs' },
+      { label: 'Mapping', value: 'ATT&CK' },
+    ],
+  },
   {
     id: 18,
     cover: 'docvault',
