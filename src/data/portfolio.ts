@@ -165,7 +165,7 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 /** Ids from projects.ts shown in the home-page carousel, in order. */
-export const carouselProjectIds = [18, 1, 2, 14, 3, 4, 13];
+export const carouselProjectIds = [19, 18, 1, 2, 14, 3, 4, 13];
 
 export type Certification = {
   id: string;
