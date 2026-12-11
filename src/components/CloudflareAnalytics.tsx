@@ -5,13 +5,15 @@ import Script from "next/script";
  * fingerprinting). Shows page views, visits, referrers, countries, browsers,
  * devices and Core Web Vitals in the Cloudflare dashboard.
  *
- * Set NEXT_PUBLIC_CF_BEACON_TOKEN (Vercel → Settings → Environment Variables)
- * to the site token from Cloudflare → Analytics & Logs → Web Analytics.
- * Without it nothing loads, so local development stays untracked.
+ * The site token is public by design (it ships in every page), so it lives
+ * here as the default; NEXT_PUBLIC_CF_BEACON_TOKEN overrides it. Only
+ * production builds load the beacon, so `next dev` stays untracked.
  */
+const DEFAULT_TOKEN = "";
+
 export function CloudflareAnalytics() {
-  const token = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
-  if (!token) return null;
+  if (process.env.NODE_ENV !== "production") return null;
+  const token = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN || DEFAULT_TOKEN;
 
   return (
     <Script
