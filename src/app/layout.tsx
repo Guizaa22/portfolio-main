@@ -8,6 +8,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Loader } from "@/components/Loader";
 import { CursorGlow } from "@/components/CursorGlow";
+import { CloudflareAnalytics } from "@/components/CloudflareAnalytics";
 import { certifications, profile } from "@/data/portfolio";
 import "./globals.css";
 
@@ -150,6 +151,7 @@ export default function RootLayout({
           <Footer />
           <CursorGlow />
         </ThemeProvider>
+        <CloudflareAnalytics />
       </body>{/* Ensure no whitespace/newline after body */}
     </html>
   );
