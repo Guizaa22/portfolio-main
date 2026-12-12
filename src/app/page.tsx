@@ -8,6 +8,7 @@ import { SkillsSection } from "@/components/home/SkillsSection";
 import { TerminalProfile } from "@/components/home/TerminalProfile";
 import { ContactSection } from "@/components/home/ContactSection";
 import { Certifications } from "@/components/home/Certifications";
+import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { Reveal } from "@/components/Reveal";
 import { education, languages } from "@/data/portfolio";
 
@@ -68,6 +69,16 @@ export default function Home() {
             />
           </Reveal>
           <ExperienceTimeline />
+        </section>
+
+        <section id="testimonials" className="scroll-mt-16 py-20 sm:py-28">
+          <Reveal>
+            <SectionHeading
+              title="What people say"
+              intro="Reviews from supervisors, teammates and clients, written by them and published live."
+            />
+          </Reveal>
+          <TestimonialsSection />
         </section>
 
         <section id="skills" className="scroll-mt-16 py-20 sm:py-28">
